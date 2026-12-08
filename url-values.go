@@ -43,7 +43,7 @@ func FromURL(u url.URL) Checks {
 }
 
 func FromIRI(i vocab.IRI) (Checks, error) {
-	if vocab.IsNil(i) {
+	if vocab.IsNil(i) || i == "" {
 		return nil, nil
 	}
 	u, err := i.URL()
